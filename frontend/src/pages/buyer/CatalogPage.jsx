@@ -15,6 +15,7 @@ export default function CatalogPage() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [addingId, setAddingId] = useState(null);
+  const [addedId, setAddedId] = useState(null);
   const [quantities, setQuantities] = useState({});
 
   const [filters, setFilters] = useState({
@@ -64,6 +65,8 @@ export default function CatalogPage() {
         quantity: getQty(med),
       });
       setCartCount(data.cart?.summary?.total_qty || 0);
+      setAddedId(med.id);
+      setTimeout(() => setAddedId((prev) => (prev === med.id ? null : prev)), 1500);
       toast.success(`${med.name} added to unified cart!`);
     } catch (err) {
       toast.error(extractError(err));
@@ -243,6 +246,8 @@ export default function CatalogPage() {
                   >
                     {addingId === med.id ? (
                       'Adding...'
+                    ) : addedId === med.id ? (
+                      '✓ Added'
                     ) : (
                       <>
                         <ShoppingCart className="h-3.5 w-3.5" />
