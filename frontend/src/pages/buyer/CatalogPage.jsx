@@ -213,8 +213,12 @@ export default function CatalogPage() {
               <div className="mt-4 border-t border-slate-100 pt-3">
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">PTR Rate</div>
-                    <div className="text-lg font-extrabold text-[#0e2030]">{formatINR(med.ptr)}</div>
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                      PTR Rate ({getQty(med)} × {formatINR(med.ptr)})
+                    </div>
+                    <div className="text-lg font-extrabold text-[#0e2030]">
+                      {formatINR(med.ptr * getQty(med))}
+                    </div>
                   </div>
                   <div className="text-right">
                     <div className="text-[11px] text-slate-400 line-through">MRP {formatINR(med.mrp)}</div>
