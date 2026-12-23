@@ -134,15 +134,14 @@ class SellerMedicineController extends Controller
         }
         unset($data['image']);
 
-        $medicine = Medicine::create([
-            ...$data,
+        $medicine = Medicine::create(array_merge($data, [
             'seller_id' => $request->user()->id,
             'hsn_code' => $data['hsn_code'] ?? '3004',
             'min_order_qty' => $data['min_order_qty'] ?? 1,
             'low_stock_threshold' => $data['low_stock_threshold'] ?? 25,
             'is_active' => $data['is_active'] ?? true,
             'image_path' => $imagePath,
-        ]);
+        ]));
 
         return response()->json([
             'message' => 'Medicine added to your inventory.',
