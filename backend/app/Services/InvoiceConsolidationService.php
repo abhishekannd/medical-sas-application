@@ -80,6 +80,7 @@ class InvoiceConsolidationService
                 'grand_total' => 0,
                 'payment_status' => 'unpaid',
                 'paid_amount' => 0,
+                'payment_mode' => $order->payment_method ?: 'COD',
                 'issued_at' => now(),
                 'due_date' => now()->addDays($dueDays ?? 15)->toDateString(),
                 'notes' => $notes ?: 'All goods billed exclusively by SS Pharma. Subject to local jurisdiction.',

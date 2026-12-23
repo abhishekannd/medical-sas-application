@@ -19,6 +19,7 @@ export default function CartPage() {
     [user?.address, user?.city, user?.state, user?.pincode].filter(Boolean).join(', ')
   );
   const [notes, setNotes] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('COD');
 
   const loadCart = useCallback(async () => {
     setLoading(true);
@@ -64,6 +65,7 @@ export default function CartPage() {
       const { data } = await api.post('/buyer/checkout', {
         shipping_address: shippingAddress,
         notes,
+        payment_method: paymentMethod,
       });
       setCartCount(0);
       toast.success(data.message);
@@ -208,6 +210,30 @@ export default function CartPage() {
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                   />
+                </div>
+                <div>
+                  <label className="label">Payment Method</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      ['COD', 'Cash on Delivery (COD)'],
+                      ['UPI', 'UPI on Invoice'],
+                      ['NEFT/RTGS', 'NEFT / RTGS'],
+                      ['CREDIT', '15-Day B2B Credit'],
+                    ].map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => setPaymentMethod(val)}
+                        className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
+                          paymentMethod === val
+                            ? 'border-[#2a6661] bg-teal-50 text-[#0e2030] ring-1 ring-[#2a6661]'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <label className="label">Order Notes (Optional)</label>

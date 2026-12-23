@@ -24,9 +24,14 @@ class OrderRoutingService
      * automatically splits items distributor-wise into isolated SubOrders,
      * decrements inventory, logs low-stock alerts, and notifies all parties.
      */
-    public function checkout(User $buyer, ?string $shippingAddress = null, ?string $notes = null): Order
+    public function checkout(
+        User $buyer,
+        ?string $shippingAddress = null,
+        ?string $notes = null,
+        string $paymentMethod = 'COD'
+    ): Order
     {
-        return DB::transaction(function () use ($buyer, $shippingAddress, $notes) {
+        return DB::transaction(function () use ($buyer, $shippingAddress, $notes, $paymentMethod) {
             $cart = Cart::where('buyer_id', $buyer->id)
                 ->with(['items.medicine.company', 'items.medicine.category', 'items.medicine.seller'])
                 ->lockForUpdate()
@@ -85,6 +90,7 @@ class OrderRoutingService
                 'grand_total' => 0,
                 'shipping_address' => $masterAddress,
                 'notes' => $notes,
+                'payment_method' => $paymentMethod,
             ]);
 
             // Group cart items by seller/distributor (Automated Routing Rule)

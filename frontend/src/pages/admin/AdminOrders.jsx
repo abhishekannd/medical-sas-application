@@ -122,6 +122,9 @@ export default function AdminOrders() {
                       <GitBranch className="h-3 w-3" />
                       Split into {order.sub_orders?.length || 0} distributor(s)
                     </span>
+                    <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                      {order.payment_method === 'COD' ? 'Cash on Delivery (COD)' : (order.payment_method || 'COD')}
+                    </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-600">
                     Buyer: <strong>{order.buyer?.business_name}</strong> ({order.buyer?.city}, {order.buyer?.state}) ·{' '}

@@ -18,6 +18,7 @@ class Order extends Model
         'grand_total',
         'shipping_address',
         'notes',
+        'payment_method',
         'delivery_partner',
         'delivery_tracking_no',
         'dispatched_at',

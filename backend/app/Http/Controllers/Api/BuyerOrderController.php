@@ -19,12 +19,14 @@ class BuyerOrderController extends Controller
         $data = $request->validate([
             'shipping_address' => 'nullable|string|max:500',
             'notes' => 'nullable|string|max:500',
+            'payment_method' => 'nullable|string|in:COD,NEFT/RTGS,UPI,CREDIT',
         ]);
 
         $order = $this->routing->checkout(
             $request->user(),
             $data['shipping_address'] ?? null,
-            $data['notes'] ?? null
+            $data['notes'] ?? null,
+            $data['payment_method'] ?? 'COD'
         );
 
         return response()->json([
@@ -87,6 +89,7 @@ class BuyerOrderController extends Controller
             'grand_total' => $order->grand_total,
             'shipping_address' => $order->shipping_address,
             'notes' => $order->notes,
+            'payment_method' => $order->payment_method ?: 'COD',
             'delivery_partner' => $order->delivery_partner,
             'delivery_tracking_no' => $order->delivery_tracking_no,
             'dispatched_at' => $order->dispatched_at,

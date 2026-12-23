@@ -81,6 +81,9 @@ export default function OrdersPage() {
                       <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
                         Supplier: SS Pharma
                       </span>
+                      <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                        {order.payment_method === 'COD' ? 'Cash on Delivery' : (order.payment_method || 'COD')}
+                      </span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">
                       Placed {formatDateTime(order.created_at)} · {order.items?.length || 0} item(s)

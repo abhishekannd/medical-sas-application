@@ -2,6 +2,7 @@
 /backend/vendor/
 /frontend/node_modules/
 /composer.phar
+/cloudflared.exe
 
 # Build outputs
 /frontend/dist/
